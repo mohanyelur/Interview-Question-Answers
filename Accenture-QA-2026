@@ -1,7 +1,7 @@
-1. Tell me about yourself and your DevOps experience.
+**1. Tell me about yourself and your DevOps experience.**
     I have around 5 years of IT experience with hands-on experience with AWS services, including EC2, S3, RDS, as well as containerization technologies like Docker and Kubernetes. I have also worked with configuration management tools like Ansible and infrastructure as code tools like Terraform. My experience includes setting up monitoring and alerting systems using Prometheus and Grafana, ensuring high availability and scalability of applications. 
     
-2. Explain the CI/CD pipeline used in your current project.
+**2. Explain the CI/CD pipeline used in your current project.**
   In my current project, we have implemented a CI/CD pipeline using Jenkins as our automation server. The pipeline is designed to automate the build, test, and deployment processes for our applications. It starts with code being pushed to a Git repository, which triggers the Jenkins pipeline. The pipeline consists of several stages:**
   1. Build Stage: In this stage, the code is compiled and packaged using Maven.
   2. Test Stage:** Automated unit tests and integration tests are executed to ensure code quality and functionality. We use tools like JUnit and Selenium for testing.
@@ -9,7 +9,7 @@
   4 Deployment Stage:** The Docker image is deployed to a Kubernetes cluster using Helm charts or kubectl commands. We have separate environments for development, staging, and production, and the deployment is automated based on the branch being pushed.**
   5. Monitoring and Alerting:** After deployment, we have monitoring in place using Prometheus and Grafana to track application performance and health. Alerts are configured to notify the team in case of any issues.
 
-3. How would you build a CI/CD pipeline from scratch? Which tools would you choose?
+**3. How would you build a CI/CD pipeline from scratch? Which tools would you choose?**
     To build a CI/CD pipeline from scratch, I would start by selecting the right tools based on the project requirements and team expertise. Here's how I would approach it:
     1. Version Control:** I would use Git as the version control system, hosted on platforms like GitHub or GitLab, to manage the source code and track changes.
     2. CI/CD Automation:** For continuous integration and deployment, I would choose Jenkins or GitLab CI/CD, as they provide robust automation capabilities and integration with various tools.
@@ -18,15 +18,15 @@
     5. Deployment:** For deployment, I would use Kubernetes to orchestrate the containers and manage scaling, load balancing, and high availability. Helm charts can be used for managing Kubernetes deployments.
     6. Monitoring and Logging:** I would implement monitoring using Prometheus and Grafana to track application performance and health. For logging, I would use ELK stack (Elasticsearch, Logstash, Kibana) or AWS CloudWatch for centralized log management.
 
-4. Given a list of Kubernetes Pods, how would you identify the problematic Pods and troubleshoot them?
+**4. Given a list of Kubernetes Pods, how would you identify the problematic Pods and troubleshoot them?**
    To identify problematic Kubernetes Pods, I would start by checking the status of all Pods using the command `kubectl get pods`. This command provides an overview of the Pods and their current states, such as Running, Pending, or CrashLoopBackOff.
 
-5. How would you schedule a script to execute every two hours?
+**5. How would you schedule a script to execute every two hours?**
   To schedule a script to execute every two hours, I would use the cron job scheduler in Linux. I would edit the crontab file by running the command `crontab -e` and add the following line:
     `0 */2 * * * /path/to/your/script.sh`
     This line specifies that the script should run at the start of every second hour. After saving the changes, the cron service will automatically execute the script according to the defined schedule. It's important to ensure that the script has executable permissions and that any environment variables required by the script are properly set.
 
-6. How do you troubleshoot a Kubernetes Pod in CrashLoopBackOff?
+**6. How do you troubleshoot a Kubernetes Pod in CrashLoopBackOff?**
   To troubleshoot a Kubernetes Pod in CrashLoopBackOff, I would follow these steps:
   1. Check Pod Status:** Use the command `kubectl describe pod <pod-name>` to get detailed information about the Pod, including events and error messages that may indicate why the Pod is failing.
   2. View Logs:** Use `kubectl logs <pod-name>` to view the logs of the container within the Pod. This can provide insights into what is causing the crash.
@@ -34,37 +34,37 @@
   4. Review Configuration:** Verify that the Pod's configuration, such as environment variables, volume mounts, and dependencies, is correct. Misconfigurations can lead to crashes.
   5. Check for Image Issues:** Ensure that the Docker image used by the Pod is valid and accessible. If the image is corrupted or missing, the Pod will fail to start.
   6. Check for Network Issues:** Ensure that the Pod has proper network connectivity and that any required services are available.
-  7. Why do we use monitoring tools such as Prometheus and Zabbix?
+**7. Why do we use monitoring tools such as Prometheus and Zabbix?**
   Prometheus is a powerful monitoring and alerting toolkit that collects and stores metrics as time series data. It is particularly well-suited for cloud-native environments and provides a flexible query language (PromQL) for analyzing metrics. Zabbix is a mature open-source monitoring solution that offers comprehensive monitoring capabilities for networks, servers, and applications. It provides real-time alerts and visualization features, making it easier to identify and resolve issues quickly.
 
-8. Why would you choose Terraform over AWS CloudFormation?
+**8. Why would you choose Terraform over AWS CloudFormation?**
   Terraform offers several advantages over AWS CloudFormation:
   - **Vendor Independence:** Terraform allows you to manage infrastructure across multiple cloud providers, whereas CloudFormation is specific to AWS.
   - **Declarative Syntax:** Terraform uses a declarative syntax that makes it easier to define and manage infrastructure as code.
   - **State Management:** Terraform provides robust state management capabilities, allowing you to track changes and manage infrastructure dependencies effectively.
   - **Community and Ecosystem:** Terraform has a large community and a rich ecosystem of plugins and modules, making it easier to extend its functionality.
 
-9. Explain your current project and responsibilities.
+**9. Explain your current project and responsibilities.**
   In my current project, I am responsible for managing the CI/CD pipeline and ensuring smooth deployment of applications to our Kubernetes clusters. My responsibilities include automating build and deployment processes using Jenkins, managing infrastructure as code with Terraform, and configuring monitoring and alerting systems using Prometheus and Grafana. I also work closely with development teams to troubleshoot issues in production environments, optimize application performance, and implement best practices for security and scalability. Additionally, I handle containerization using Docker, manage secrets with HashiCorp Vault, and ensure that our infrastructure is compliant with industry standards.
-10. How do you manage secrets using HashiCorp Vault, and why would you use it?
+**10. How do you manage secrets using HashiCorp Vault, and why would you use it?**
   HashiCorp Vault is a tool for securely managing secrets, such as API keys, passwords, and tokens. It provides a unified interface for generating, storing, and accessing secrets while ensuring they are encrypted at rest and in transit. I would use it to centralize secret management, enforce access controls, and automate the rotation of sensitive credentials.
-11. Explain Kubernetes architecture.
-  Kubernetes architecture is designed to manage containerized applications across a cluster of machines. It consists of several key components:
+**11. Explain Kubernetes architecture.**
+Kubernetes architecture is designed to manage containerized applications across a cluster of machines. It consists of several key components:
   - **Master Node:** The master node is responsible for managing the cluster and orchestrating workloads. It runs components like the API server, scheduler, controller manager, and etcd (the key-value store for cluster state).
   - **Worker Nodes:** Worker nodes run the actual application workloads in the form of Pods. Each worker node has a kubelet agent that communicates with the master node and ensures that the desired state of the Pods is maintained.
 
-12. You maintain separate CI and CD pipelines in Jenkins. How do you configure them, and what triggers are used?
+**12. You maintain separate CI and CD pipelines in Jenkins. How do you configure them, and what triggers are used?**
   In Jenkins, I configure separate CI and CD pipelines by creating two distinct jobs or pipelines. The CI pipeline is responsible for building and testing the application, while the CD pipeline handles deployment to various environments.
   For the CI pipeline, I set up triggers to automatically start the build process whenever code is pushed to the version control system (e.g., GitHub or GitLab). This can be achieved using webhooks that notify Jenkins of new commits. The CI pipeline includes stages for compiling the code, running unit tests, and generating build artifacts.
   For the CD pipeline, I configure triggers to initiate the deployment process based on specific conditions, such as successful completion of the CI pipeline or manual approval. The CD pipeline includes stages for deploying the application to development, staging, and production environments, along with any necessary configuration changes or database migrations. By separating the CI and CD pipelines, I ensure that the build and deployment processes are modular, maintainable, and can be independently managed.
 
-13. How do you manage Terraform State Locking and infrastructure drift?
+**13. How do you manage Terraform State Locking and infrastructure drift?**
   Terraform State Locking ensures that only one person can modify the infrastructure at a time, preventing conflicts and maintaining consistency. Infrastructure drift occurs when the actual state of the infrastructure deviates from the desired state defined in the Terraform configuration. To manage drift, I regularly run `terraform plan` to identify any differences and apply changes accordingly.
 
-14. How would you create a multi-stage Dockerfile for a Maven application?
+**14. How would you create a multi-stage Dockerfile for a Maven application?**
    To create a multi-stage Dockerfile for a Maven application, I would start by defining a build stage that uses a Maven image to compile and package the application. In this stage, I would copy the `pom.xml` and source code into the container, run the Maven build command, and generate the JAR file. Then, I would define a final stage that uses a lightweight Java runtime image to run the application. In this stage, I would copy the JAR file from the build stage into the final image and set the entry point to run the application.
 
-15. Write a multi-stage Dockerfile and explain its stages.**
+**15. Write a multi-stage Dockerfile and explain its stages.**
   Answer:** A multi-stage Dockerfile allows you to use multiple FROM statements in a single Dockerfile, enabling you to build your application in one stage and then copy the necessary artifacts to a smaller, final image. This approach helps reduce the size of the final Docker image and improves security by excluding unnecessary build tools.
   Here’s an example of a multi-stage Dockerfile for a Maven application:
   ```dockerfile
@@ -81,34 +81,34 @@
   COPY --from=build /app/target/*.jar app.jar
   ENTRYPOINT ["java", "-jar", "app.jar"]
   
-16. What is the purpose of a multi-stage Docker build?
+**16. What is the purpose of a multi-stage Docker build?**
   **Answer:** The purpose of a multi-stage Docker build is to optimize the size and security of Docker images by separating the build environment from the runtime environment. In a multi-stage build, you can use one stage to compile and package your application with all necessary build tools, and then copy only the essential artifacts (like compiled binaries or JAR files) into a smaller, final image that runs in production. This reduces the attack surface and ensures that unnecessary dependencies are not included in the final image.
 
-17. How have you integrated Prometheus with Grafana?
+**17. How have you integrated Prometheus with Grafana?**
   **Answer:** I have integrated Prometheus with Grafana by first setting up Prometheus to scrape metrics from various endpoints, such as application services and Kubernetes nodes. Once Prometheus is collecting the metrics, I configured Grafana to connect to the Prometheus data source. In Grafana, I created dashboards to visualize key metrics like CPU usage, memory consumption, request latency, and error rates. I also set up alerts in Grafana based on specific thresholds for these metrics, which notify the team via email or Slack when certain conditions are met. This integration allows us to monitor the health and performance of our applications in real-time and respond quickly to any issues.
-18. How do you configure alerts in Prometheus and Grafana?
+**18. How do you configure alerts in Prometheus and Grafana?**
   **Answer:** To configure alerts in Prometheus, I define alerting rules in the Prometheus configuration file (prometheus.yml) under the `rule_files` section. These rules specify the conditions under which an alert should be triggered, such as CPU usage exceeding a certain threshold or a service being down. Once the rules are defined, Prometheus evaluates them at regular intervals and sends alerts to an Alertmanager instance. In Grafana, I configure alerting by creating alert rules within the dashboards. I specify the conditions for the alerts, such as thresholds for specific metrics, and set up notification channels like email, Slack, or PagerDuty. This allows the team to receive timely notifications about potential issues and take corrective actions
 
-19. Have you worked with GitHub or GitLab?
+**19. Have you worked with GitHub or GitLab?**
   **Answer:** Yes, I have worked with both GitHub and GitLab for version control and continuous integration/continuous deployment (CI/CD) purposes. In GitHub, I have used it to host repositories, manage branches, and collaborate with team members through pull requests and code reviews. I have also integrated GitHub Actions for automating workflows, such as running tests and deploying applications. In GitLab, I have utilized its built-in CI/CD capabilities to create pipelines that automate the build, test, and deployment processes. I have experience configuring GitLab runners, writing `.gitlab-ci.yml` files, and managing access controls for repositories. Both platforms have their strengths, and I choose the one that best fits the project's requirements and team preferences. For example, GitHub is widely used for open-source projects and has a large community, while GitLab offers a more integrated CI/CD experience with features like issue tracking and project management built-in. Overall, my experience with both platforms has allowed me to effectively manage source code, collaborate with team members, and streamline the development and deployment processes.
 
-20. How would you undo a bad Git commit that has already been pushed to the main branch?
+**20. How would you undo a bad Git commit that has already been pushed to the main branch?**
   **Answer:** To undo a bad Git commit that has already been pushed to the main branch, I would use the `git revert` command. This command creates a new commit that undoes the changes introduced by the bad commit without altering the commit history. For example, if the bad commit hash is `abc123`, I would run `git revert abc123`. This approach is safe for shared branches because it preserves the history and avoids conflicts with other team members' work. After reverting, I would push the changes to the remote repository using `git push origin main`. It's important to communicate with the team about the revert to ensure everyone is aware of the change.
 
-1. Linux load is high, but CPU usage is low. Why?
+**1. Linux load is high, but CPU usage is low. Why?**
   High load on a Linux system with low CPU usage typically indicates that processes are waiting for resources other than CPU, such as I/O operations or network responses. This can happen when there are many processes in a runnable state but they are blocked on disk I/O, network latency, or waiting for locks.To troubleshoot this, you can use commands like `top`, `htop`, or `vmstat` to check the load average and identify processes that are in a waiting state. Additionally, `iostat` can help you monitor disk I/O performance, and `netstat` or `ss` can help you check for network issues. For example, if you see a high number of processes in the "D" state (uninterruptible sleep), it often points to disk I/O bottlenecks.
 
-2. Pipeline succeeds, but production serves the old build. Debug it.
+**2. Pipeline succeeds, but production serves the old build. Debug it.**
   If the pipeline succeeds but production is serving the old build, it could be due to several reasons:
   - Deployment process issues: Ensure that the deployment script is correctly pointing to the new build artifact.
   - Caching issues: Check if there are caching mechanisms (like CDN or reverse proxies) that might be serving the old version. Clear caches if necessary.
   - Rollback or manual intervention: Verify if there was a rollback or manual change that reverted to the old build.
   To debug, start by checking the deployment logs to confirm that the new build was deployed successfully. Next, verify the version of the application running in production by checking the application logs or using a version endpoint if available. If caching is suspected, clear the cache and test again. Finally, ensure that any load balancers or proxies are routing traffic to the correct instances.
 
-3. How do you troubleshoot intermittent DNS and network failures?
+**3. How do you troubleshoot intermittent DNS and network failures?**
   To troubleshoot intermittent DNS and network failures, you can use tools like `ping`, `traceroute`, `nslookup`, or `dig` to diagnose connectivity issues. Additionally, checking system logs, monitoring network traffic with tools like `tcpdump` or `Wireshark`, and verifying DNS resolution can help identify the root cause. It's also useful to check for any firewall rules or network policies that might be affecting the connection.
 
-4. Design a secure CI/CD pipeline with automated rollback.
+**4. Design a secure CI/CD pipeline with automated rollback.**
   A secure CI/CD pipeline with automated rollback can be designed by implementing the following practices:
   - Code Review and Testing: Implement code reviews and automated testing to ensure code quality and security.
   - Artifact Management: Use a secure artifact repository to store and manage build artifacts.
@@ -116,18 +116,18 @@
   - Rollback Mechanism: Design a rollback mechanism that allows for quick restoration of previous versions in case of issues.
   - Monitoring and Alerting: Implement comprehensive monitoring and alerting to detect issues early.
 
-5. How do you eliminate configuration drift across environments?
+**5. How do you eliminate configuration drift across environments?**
   To eliminate configuration drift across environments, you can use Infrastructure as Code (IaC) tools like Terraform, Ansible, or Chef. These tools allow you to define your infrastructure and configurations in code, ensuring consistency across different environments. Additionally, implementing automated testing and validation of configurations can help catch drift early. Regularly auditing and comparing configurations between environments can also help identify and correct any drift.
 
-6. AWS costs rise 40% without traffic growth. Find the cause.
-1. Production is down with thousands of alerts. What do you do first?
+**6. AWS costs rise 40% without traffic growth. Find the cause.**
+**1. Production is down with thousands of alerts. What do you do first?**
    The first step is to assess the situation and prioritize the alerts. Start by identifying the most critical alerts that indicate a complete service outage or major functionality loss. Use monitoring tools like Prometheus, Grafana, or CloudWatch to visualize the alerts and determine which services are affected. Next, check the health of key components such as databases, application servers, and load balancers. If possible, isolate the issue by rolling back recent deployments or changes. Communicate with your team and stakeholders about the situation and provide updates on progress.
 
-7. How do you reduce deployment failures without slowing releases?
+**7. How do you reduce deployment failures without slowing releases?**
 
    To reduce deployment failures without slowing releases, implement a combination of automated testing, canary deployments, and feature flags. Automated testing ensures that code changes are validated before deployment. Canary deployments allow you to release new features to a small subset of users first, monitoring for issues before a full rollout. Feature flags enable you to toggle features on or off without redeploying code, allowing for quick rollback if problems arise. Additionally, maintaining a robust CI/CD pipeline with proper version control and rollback mechanisms can help minimize the impact of deployment failures.
 
-8. Plan a zero-downtime database migration with rollback.
+**8. Plan a zero-downtime database migration with rollback.**
 
    To plan a zero-downtime database migration with rollback, follow these steps:
    - Use a blue-green deployment strategy where you have two identical environments (blue and green). The current production environment is blue, and the new version is deployed to green.
@@ -136,7 +136,7 @@
    - Test the migration in a staging environment before applying it to production.
    - Monitor the migration process closely and have a rollback plan ready. If any issues arise, switch traffic back to the blue environment while you troubleshoot the green environment.
 
-9. A critical vulnerability is found in a running container. What next?
+**9. A critical vulnerability is found in a running container. What next?**
 
    If a critical vulnerability is found in a running container, the immediate steps are:
    - Isolate the affected container to prevent further exploitation. This can be done by stopping the container or restricting its network access.
@@ -144,7 +144,7 @@
    - Update the container image to a secure version that addresses the vulnerability. Rebuild and redeploy the container with the updated image.
    - Conduct a security audit to ensure no other containers or services are affected.
    - Implement continuous monitoring and vulnerability scanning to prevent future occurrences.
-10. How do you stop recurring incidents through SRE practices?
+**10. How do you stop recurring incidents through SRE practices?**
 
    To stop recurring incidents through SRE practices, focus on the following:
    - Implement comprehensive monitoring and alerting to detect issues early.
@@ -153,7 +153,7 @@
    - Invest in automation to reduce manual intervention and minimize human error.
    - Foster a culture of learning and continuous improvement, where lessons from incidents are shared and acted upon.
 
-11. How do you handle manual production changes without losing Terraform state?
+**11. How do you handle manual production changes without losing Terraform state?**
 
    To handle manual production changes without losing Terraform state, follow these steps:
    - Document any manual changes made to the infrastructure, including the specific resources affected and the nature of the changes.
@@ -161,13 +161,13 @@
    - After importing, run `terraform plan` to see if there are any discrepancies between the desired state defined in your Terraform configuration and the actual state of the infrastructure.
    - If discrepancies exist, update your Terraform configuration to reflect the manual changes or make necessary adjustments to align with your desired state.
    - Regularly review and audit your Terraform state and configurations to ensure consistency and prevent drift.
-12. Kubernetes Pods are healthy, but p99 latency spikes. Why?
+**12. Kubernetes Pods are healthy, but p99 latency spikes. Why?**
    If Kubernetes Pods are healthy but p99 latency spikes, it could be due to several factors:
    - Resource contention: Even if pods are healthy, they may be competing for CPU or memory resources, leading to latency spikes. Use `kubectl top pods` to monitor resource usage.
    - Network issues: Latency spikes can occur due to network congestion or packet loss. Use tools like `ping`, `traceroute`, or `tcpdump` to diagnose network performance.
    - External dependencies: If your application relies on external services (like databases or APIs), latency spikes could be caused by those services. Monitor their performance and response times.
    - Garbage collection: In languages like Java, garbage collection can cause temporary pauses that lead to latency spikes. Monitor GC logs and consider tuning GC settings if necessary. 
-13. How do you debug recurring Kubernetes node failures?
+**13. How do you debug recurring Kubernetes node failures?**
     To debug recurring Kubernetes node failures, follow these steps:
     - Check the node status using `kubectl get nodes` to identify any nodes that are NotReady or have frequent restarts.
     - Review the kubelet logs on the affected nodes using `journalctl -u kubelet` to look for error messages or warnings that indicate the cause of the failures.
@@ -175,7 +175,7 @@
     - Monitor resource usage (CPU, memory, disk I/O) on the nodes using tools like `top`, `htop`, or `vmstat` to identify any bottlenecks.
     - Check for network connectivity issues between nodes and the control plane using `ping`, `traceroute`, or `netstat`.
     - If the issue persists, consider cordoning and draining the affected node to isolate it from the cluster and observe if the failures continue on other nodes.
-14. Design multi-AZ AWS infrastructure with disaster recovery
+**14. Design multi-AZ AWS infrastructure with disaster recovery**
    To design a multi-AZ AWS infrastructure with disaster recovery, follow these steps:
    - Use multiple Availability Zones (AZs) within a region to deploy your resources. This ensures that if one AZ goes down, the others can continue to operate.
    - Deploy critical components like databases, application servers, and load balancers across multiple AZs. For example, use Amazon RDS with Multi-AZ deployment for databases and Elastic Load Balancing (ELB) to distribute traffic across instances in different AZs.
@@ -183,24 +183,24 @@
    - Use Route 53 for DNS failover to redirect traffic to healthy endpoints in case of an outage in one AZ.
    - Regularly test your disaster recovery plan by simulating failures and ensuring that your infrastructure can recover as expected.
 
-15. How do you recover Terraform state after a failed apply?
+**15. How do you recover Terraform state after a failed apply?**
    To recover Terraform state after a failed apply, you can use the following steps:
    - First, check the current state of your infrastructure using `terraform show` to understand what resources were created or modified.
    - If the state file is corrupted or lost, you can restore it from a backup if you have one. Terraform automatically creates a backup of the state file with a `.backup` extension.
    - If no backup is available, you may need to manually reconstruct the state by importing existing resources using `terraform import`. This command allows you to bring existing infrastructure into Terraform's management.
    - After restoring or reconstructing the state, run `terraform plan` to ensure that the desired state matches the actual infrastructure before applying any changes.
 
-16. How do you recover Terraform state after a failed apply?
+**16. How do you recover Terraform state after a failed apply?**
   To recover Terraform state after a failed apply, follow these steps:
   1. Check the current state of your infrastructure using `terraform show` to identify what resources were created or modified during the failed apply.
   2. If the state file is corrupted or lost, restore it from a backup if available. Terraform automatically creates a backup of the state file with a `.backup` extension, which can be used to recover the state.
   3. If no backup is available, manually reconstruct the state by importing existing resources using `terraform import`. This command allows you to bring existing infrastructure into Terraform's management.
   4. After restoring or reconstructing the state, run `terraform plan` to ensure that the desired state matches the actual infrastructure before applying any changes. This helps to avoid inconsistencies and ensures that Terraform can manage the resources correctly moving forward.
 Linux + Shell Scripting
-How do you investigate high load average on a server?
+**How do you investigate high load average on a server?**
   To investigate high load average on a server, start by checking the load average using the `uptime` or `top` command. This will give you an overview of the system's load over time. Next, use `top` or `htop` to identify processes consuming high CPU or memory resources. Check for processes in a "D" state (uninterruptible sleep), which indicates they are waiting for I/O operations. Use `iostat` to monitor disk I/O performance and `netstat` or `ss` to check for network issues. Additionally, review system logs in `/var/log/` for any errors or warnings that may indicate underlying problems. If necessary, consider using profiling tools like `strace` or `perf` to analyze specific processes further. 
 
-Write a Bash script to alert when a mount crosses 85 percent
+**Write a Bash script to alert when a mount crosses 85 percent**
 Here is a simple Bash script that checks the disk usage of mounted filesystems and sends an alert if any mount point exceeds 85% usage:
 ```bash
 #!/bin/bash
@@ -219,20 +219,20 @@ df -h | grep -vE '^Filesystem|tmpfs|cdrom' | awk '{ print $5 " " $1 }' | while r
 done
 ```
 Docker + Containers
-How do you reduce image size and speed up builds?
+**How do you reduce image size and speed up builds?**
 To reduce Docker image size and speed up builds, you can follow these best practices:
 - Use a minimal base image: Start with a lightweight base image like `alpine` or `scratch` to reduce the overall size of your image.
 - Multi-stage builds: Use multi-stage builds to separate the build environment from the runtime environment, allowing you to copy only the necessary artifacts into the final image.
 - Remove unnecessary files: Clean up temporary files, package caches, and documentation during the build process to reduce image size. For example, use `RUN apt-get clean && rm -rf /var/lib/apt/lists/*` in your Dockerfile.
 - Combine commands: Use fewer `RUN` commands in your Dockerfile to reduce the number of layers created in the image. Combine commands using `&&` to minimize layers.
 
-Explain Deployments, Services and rolling updates?
+**Explain Deployments, Services and rolling updates?**
    In Kubernetes, Deployments, Services, and rolling updates are key concepts for managing applications.
    - Deployments: A Deployment is a Kubernetes resource that manages the lifecycle of applications. It defines the desired state for your application, including the number of replicas, and ensures that the specified number of pods are running at all times. Deployments also handle updates and rollbacks.
    - Services: A Service is an abstraction that defines a logical set of pods and a policy to access them. Services provide stable IP addresses and DNS names for pods, enabling communication between different components of an application. There are different types of services, such as ClusterIP, NodePort, and LoadBalancer, each serving different networking needs.
    - Rolling Updates: Rolling updates are a deployment strategy that allows you to update your application without downtime. When you perform a rolling update, Kubernetes gradually replaces old pods with new ones, ensuring that a specified number of pods are always available during the update process. This minimizes disruption to users and allows for quick rollbacks if issues arise.
 
-How do you enforce pod security and resource limits?
+**How do you enforce pod security and resource limits?**
    To enforce pod security, you can use Kubernetes Pod Security Policies (PSPs) or the newer Pod Security Admission (PSA) feature. These allow you to define rules for what pods can do, such as restricting privileged containers, controlling volume types, and limiting host network access. For resource limits, you can specify `resources.limits` and `resources.requests` in your pod specifications. For example:
    ```yaml
    resources:
@@ -245,28 +245,28 @@ How do you enforce pod security and resource limits?
    ```
    This ensures that pods cannot exceed specified CPU and memory usage, preventing resource contention.
 
-How do you design a pipeline with security gates?**
+**How do you design a pipeline with security gates?**
    To design a pipeline with security gates, you can integrate security checks at various stages of the CI/CD process. For example, you can include static code analysis tools like SonarQube or Snyk to scan for vulnerabilities during the build stage. You can also implement dependency scanning to ensure that third-party libraries are secure. Additionally, you can enforce approval gates where code changes must be reviewed and approved by designated security personnel before deployment. Using tools like Jenkins, GitLab CI/CD, or GitHub Actions, you can automate these checks and ensure that only secure code progresses through the pipeline.   
 
-How do you promote builds safely across environments?**
+**How do you promote builds safely across environments?**
    To promote builds safely across environments, you can implement a staged deployment strategy. Start by deploying to a development environment where automated tests and manual QA can be performed. Once the build passes all tests, promote it to a staging environment that closely mirrors production for further validation. Finally, deploy to production only after successful testing in staging. Use versioning and tagging in your CI/CD pipeline to track builds and ensure that only approved versions are promoted. Additionally, implement rollback mechanisms in case issues arise during promotion.
 
-How do you design DR with clear RTO and RPO?
+**How do you design DR with clear RTO and RPO?**
    Designing disaster recovery (DR) with clear Recovery Time Objective (RTO) and Recovery Point Objective (RPO) involves defining acceptable downtime and data loss limits. RTO is the maximum time allowed to restore services after a disaster, while RPO is the maximum amount of data loss acceptable. For example, if your application has an RTO of 2 hours and an RPO of 15 minutes, you need to ensure that your backup and replication strategies can meet these requirements. Implementing automated backups, database replication, and failover mechanisms can help achieve these objectives. Regularly testing your DR plan is also crucial to ensure it works as expected.
 
-Explain least-privilege IAM with a real example.
+**Explain least-privilege IAM with a real example.**
    Least-privilege IAM (Identity and Access Management) means granting users and services only the permissions they need to perform their tasks, and no more. For example, if you have a developer who needs to deploy applications to a Kubernetes cluster, you would create a role that allows them to create and manage deployments but restricts access to sensitive resources like secrets or cluster-wide configurations. In AWS, you could create an IAM policy that allows `eks:DescribeCluster` and `eks:UpdateDeployment` actions but denies access to `s3:*` or `iam:*`. This minimizes the risk of accidental or malicious actions that could compromise security.   
 
-How do you manage state for many environments?
+**How do you manage state for many environments?**
    Managing state for many environments can be achieved using infrastructure as code (IaC) tools like Terraform or Ansible. You can define your infrastructure in code and use separate state files for each environment (e.g., development, staging, production). For example, in Terraform, you can use workspaces or backend configurations to manage different states. This allows you to apply changes to one environment without affecting others. Additionally, using version control for your IaC code ensures that changes are tracked and can be rolled back if necessary.
 
-How do you enforce guardrails with policy as code?
+**How do you enforce guardrails with policy as code?**
    Enforcing guardrails with policy as code involves defining and implementing policies that govern your infrastructure and application deployments. Tools like Open Policy Agent (OPA) or HashiCorp Sentinel can be used to write policies in code that enforce security, compliance, and operational standards. For example, you can create a policy that prevents the deployment of containers running as root or restricts the use of certain cloud resources. These policies can be integrated into your CI/CD pipeline to automatically validate configurations before they are applied, ensuring that all deployments adhere to organizational standards.  
 
-How do you design alerting that teams trust?
+**How do you design alerting that teams trust?**
    Designing alerting that teams trust involves creating meaningful and actionable alerts that reduce noise and increase response effectiveness. Start by defining clear thresholds for metrics that indicate potential issues, such as CPU usage, memory consumption, or error rates. Use tools like Prometheus, Grafana, or Datadog to monitor these metrics and set up alerts based on predefined conditions. Ensure that alerts are categorized by severity and routed to the appropriate teams. Additionally, implement alert deduplication and suppression to avoid overwhelming teams with redundant notifications. Regularly review and refine alerting rules based on feedback and incident post-mortems to maintain trust in the alerting system. 
 
-How do you investigate with logs, metrics and traces?
+**How do you investigate with logs, metrics and traces?**
    Investigating issues with logs, metrics, and traces involves a systematic approach to identify the root cause of problems. Start by examining application logs for error messages, stack traces, or unusual patterns that indicate failures. Use centralized logging solutions like ELK Stack (Elasticsearch, Logstash, Kibana) or Splunk to aggregate and analyze logs from multiple sources.
 
    Next, review metrics collected from monitoring tools like Prometheus or Grafana to identify anomalies in resource usage, performance, or service health. Look for spikes in CPU, memory, or network usage that correlate with the time of the incident.
@@ -274,15 +274,15 @@ How do you investigate with logs, metrics and traces?
    Finally, use distributed tracing tools like Jaeger or Zipkin to follow the flow of requests through your system. Traces can help you pinpoint where delays or errors occur in the request lifecycle, allowing you to identify bottlenecks or failing components.
 
    By combining insights from logs, metrics, and traces, you can form a comprehensive understanding of the issue and take appropriate corrective actions.  
-A release breaks production. Walk me through rollback and RCA.
+**A release breaks production. Walk me through rollback and RCA.**
 
-   When a release breaks production, the first step is to initiate a rollback to restore service. Depending on your deployment strategy, this could involve reverting to a previous version of the application using your CI/CD pipeline or Kubernetes deployment commands. For example, in Kubernetes, you can use `kubectl rollout undo deployment <deployment-name>` to revert to the last stable version.
+When a release breaks production, the first step is to initiate a rollback to restore service. Depending on your deployment strategy, this could involve reverting to a previous version of the application using your CI/CD pipeline or Kubernetes deployment commands. For example, in Kubernetes, you can use `kubectl rollout undo deployment <deployment-name>` to revert to the last stable version.
 
    After restoring service, conduct a Root Cause Analysis (RCA) by investigating logs, metrics, and traces. Start by examining application logs for error messages or stack traces that indicate what went wrong. Use metrics from monitoring tools like Prometheus or Grafana to identify anomalies in resource usage or performance. Tracing tools like Jaeger or Zipkin can help you follow the flow of requests through your system to pinpoint where failures occurred.
 
    Document your findings, identify the root cause, and implement corrective actions to prevent recurrence. This may include code fixes, configuration changes, or process improvements. Finally, communicate the RCA results and lessons learned with relevant stakeholders to ensure transparency and continuous improvement.  
 
-Write a script to health-check a service and restart on failure.
+**Write a script to health-check a service and restart on failure.**
 
 Here’s a simple Bash script that checks the health of a service and restarts it if it fails. This example assumes the service is running as a systemd service.
 ```bash
@@ -308,7 +308,8 @@ else
     echo "$SERVICE_NAME is running."
 fi 
 
-How do you troubleshoot CrashLoopBackOff?1. **How do you enforce pod security and resource limits?**
+**How do you troubleshoot CrashLoopBackOff?**
+**1. How do you enforce pod security and resource limits?**
    To enforce pod security, you can use Kubernetes Pod Security Policies (PSPs) or the newer Pod Security Admission (PSA) feature. These allow you to define rules for what pods can do, such as restricting privileged containers, controlling volume types, and limiting host network access. For resource limits, you can specify `resources.limits` and `resources.requests` in your pod specifications. For example:
    ```yaml
    resources:

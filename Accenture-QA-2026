@@ -1,0 +1,96 @@
+1. Tell me about yourself and your DevOps experience.
+    I have around 5 years of IT experience, primarily in Production and Application Support roles, where I gained a strong foundation in troubleshooting, monitoring, and maintaining applications in production environments. Over time, I transitioned into DevOps engineering, focusing on automating processes, managing infrastructure, and implementing CI/CD pipelines.  I have hands-on experience with AWS services, including EC2, S3, RDS, and Lambda, as well as containerization technologies like Docker and Kubernetes. I have also worked with configuration management tools like Ansible and infrastructure as code tools like Terraform. My experience includes setting up monitoring and alerting systems using Prometheus and Grafana, ensuring high availability and scalability of applications. 
+
+2. Explain the CI/CD pipeline used in your current project.
+  In my current project, we have implemented a CI/CD pipeline using Jenkins as our automation server. The pipeline is designed to automate the build, test, and deployment processes for our applications. It starts with code being pushed to a Git repository, which triggers the Jenkins pipeline. The pipeline consists of several stages:**
+  1. Build Stage: In this stage, the code is compiled and packaged using Maven.
+  2. Test Stage:** Automated unit tests and integration tests are executed to ensure code quality and functionality. We use tools like JUnit and Selenium for testing.
+  3. Docker Build Stage:** If the tests pass, a Docker image is built and pushed to a container registry like Docker Hub or AWS ECR.
+  4 Deployment Stage:** The Docker image is deployed to a Kubernetes cluster using Helm charts or kubectl commands. We have separate environments for development, staging, and production, and the deployment is automated based on the branch being pushed.**
+  5. Monitoring and Alerting:** After deployment, we have monitoring in place using Prometheus and Grafana to track application performance and health. Alerts are configured to notify the team in case of any issues.
+
+3. How would you build a CI/CD pipeline from scratch? Which tools would you choose?
+    To build a CI/CD pipeline from scratch, I would start by selecting the right tools based on the project requirements and team expertise. Here's how I would approach it:
+    1. Version Control:** I would use Git as the version control system, hosted on platforms like GitHub or GitLab, to manage the source code and track changes.
+    2. CI/CD Automation:** For continuous integration and deployment, I would choose Jenkins or GitLab CI/CD, as they provide robust automation capabilities and integration with various tools.
+    3. Build and Test:** I would use Maven or Gradle for building Java applications, along with JUnit or TestNG for unit testing. For other languages, I would select appropriate build and test tools.
+    4. Containerization:** I would use Docker to containerize the application, ensuring consistency across different environments. The Docker images would be stored in a container registry like Docker Hub or AWS ECR.
+    5. Deployment:** For deployment, I would use Kubernetes to orchestrate the containers and manage scaling, load balancing, and high availability. Helm charts can be used for managing Kubernetes deployments.
+    6. Monitoring and Logging:** I would implement monitoring using Prometheus and Grafana to track application performance and health. For logging, I would use ELK stack (Elasticsearch, Logstash, Kibana) or AWS CloudWatch for centralized log management.
+
+4. Given a list of Kubernetes Pods, how would you identify the problematic Pods and troubleshoot them?
+   To identify problematic Kubernetes Pods, I would start by checking the status of all Pods using the command `kubectl get pods`. This command provides an overview of the Pods and their current states, such as Running, Pending, or CrashLoopBackOff.
+
+5. How would you schedule a script to execute every two hours?
+  To schedule a script to execute every two hours, I would use the cron job scheduler in Linux. I would edit the crontab file by running the command `crontab -e` and add the following line:
+    `0 */2 * * * /path/to/your/script.sh`
+    This line specifies that the script should run at the start of every second hour. After saving the changes, the cron service will automatically execute the script according to the defined schedule. It's important to ensure that the script has executable permissions and that any environment variables required by the script are properly set.
+
+6. How do you troubleshoot a Kubernetes Pod in CrashLoopBackOff?
+  To troubleshoot a Kubernetes Pod in CrashLoopBackOff, I would follow these steps:
+  1. Check Pod Status:** Use the command `kubectl describe pod <pod-name>` to get detailed information about the Pod, including events and error messages that may indicate why the Pod is failing.
+  2. View Logs:** Use `kubectl logs <pod-name>` to view the logs of the container within the Pod. This can provide insights into what is causing the crash.
+  3. Check Resource Limits:** Ensure that the Pod has sufficient CPU and memory resources allocated. If the Pod is exceeding its resource limits, it may be terminated and restarted repeatedly.
+  4. Review Configuration:** Verify that the Pod's configuration, such as environment variables, volume mounts, and dependencies, is correct. Misconfigurations can lead to crashes.
+  5. Check for Image Issues:** Ensure that the Docker image used by the Pod is valid and accessible. If the image is corrupted or missing, the Pod will fail to start.
+  6. Check for Network Issues:** Ensure that the Pod has proper network connectivity and that any required services are available.
+  7. Why do we use monitoring tools such as Prometheus and Zabbix?
+  Prometheus is a powerful monitoring and alerting toolkit that collects and stores metrics as time series data. It is particularly well-suited for cloud-native environments and provides a flexible query language (PromQL) for analyzing metrics. Zabbix is a mature open-source monitoring solution that offers comprehensive monitoring capabilities for networks, servers, and applications. It provides real-time alerts and visualization features, making it easier to identify and resolve issues quickly.
+
+8. Why would you choose Terraform over AWS CloudFormation?
+  Terraform offers several advantages over AWS CloudFormation:
+  - **Vendor Independence:** Terraform allows you to manage infrastructure across multiple cloud providers, whereas CloudFormation is specific to AWS.
+  - **Declarative Syntax:** Terraform uses a declarative syntax that makes it easier to define and manage infrastructure as code.
+  - **State Management:** Terraform provides robust state management capabilities, allowing you to track changes and manage infrastructure dependencies effectively.
+  - **Community and Ecosystem:** Terraform has a large community and a rich ecosystem of plugins and modules, making it easier to extend its functionality.
+
+9. Explain your current project and responsibilities.
+  In my current project, I am responsible for managing the CI/CD pipeline and ensuring smooth deployment of applications to our Kubernetes clusters. My responsibilities include automating build and deployment processes using Jenkins, managing infrastructure as code with Terraform, and configuring monitoring and alerting systems using Prometheus and Grafana. I also work closely with development teams to troubleshoot issues in production environments, optimize application performance, and implement best practices for security and scalability. Additionally, I handle containerization using Docker, manage secrets with HashiCorp Vault, and ensure that our infrastructure is compliant with industry standards.
+10. How do you manage secrets using HashiCorp Vault, and why would you use it?
+  HashiCorp Vault is a tool for securely managing secrets, such as API keys, passwords, and tokens. It provides a unified interface for generating, storing, and accessing secrets while ensuring they are encrypted at rest and in transit. I would use it to centralize secret management, enforce access controls, and automate the rotation of sensitive credentials.
+11. Explain Kubernetes architecture.
+  Kubernetes architecture is designed to manage containerized applications across a cluster of machines. It consists of several key components:
+  - **Master Node:** The master node is responsible for managing the cluster and orchestrating workloads. It runs components like the API server, scheduler, controller manager, and etcd (the key-value store for cluster state).
+  - **Worker Nodes:** Worker nodes run the actual application workloads in the form of Pods. Each worker node has a kubelet agent that communicates with the master node and ensures that the desired state of the Pods is maintained.
+
+12. You maintain separate CI and CD pipelines in Jenkins. How do you configure them, and what triggers are used?
+  In Jenkins, I configure separate CI and CD pipelines by creating two distinct jobs or pipelines. The CI pipeline is responsible for building and testing the application, while the CD pipeline handles deployment to various environments.
+  For the CI pipeline, I set up triggers to automatically start the build process whenever code is pushed to the version control system (e.g., GitHub or GitLab). This can be achieved using webhooks that notify Jenkins of new commits. The CI pipeline includes stages for compiling the code, running unit tests, and generating build artifacts.
+  For the CD pipeline, I configure triggers to initiate the deployment process based on specific conditions, such as successful completion of the CI pipeline or manual approval. The CD pipeline includes stages for deploying the application to development, staging, and production environments, along with any necessary configuration changes or database migrations. By separating the CI and CD pipelines, I ensure that the build and deployment processes are modular, maintainable, and can be independently managed.
+
+13. How do you manage Terraform State Locking and infrastructure drift?
+  Terraform State Locking ensures that only one person can modify the infrastructure at a time, preventing conflicts and maintaining consistency. Infrastructure drift occurs when the actual state of the infrastructure deviates from the desired state defined in the Terraform configuration. To manage drift, I regularly run `terraform plan` to identify any differences and apply changes accordingly.
+
+14. How would you create a multi-stage Dockerfile for a Maven application?
+   To create a multi-stage Dockerfile for a Maven application, I would start by defining a build stage that uses a Maven image to compile and package the application. In this stage, I would copy the `pom.xml` and source code into the container, run the Maven build command, and generate the JAR file. Then, I would define a final stage that uses a lightweight Java runtime image to run the application. In this stage, I would copy the JAR file from the build stage into the final image and set the entry point to run the application.
+
+15. Write a multi-stage Dockerfile and explain its stages.**
+  Answer:** A multi-stage Dockerfile allows you to use multiple FROM statements in a single Dockerfile, enabling you to build your application in one stage and then copy the necessary artifacts to a smaller, final image. This approach helps reduce the size of the final Docker image and improves security by excluding unnecessary build tools.
+  Here’s an example of a multi-stage Dockerfile for a Maven application:
+  ```dockerfile
+  # Build stage
+  FROM maven:3.8.4-openjdk-17 AS build
+  WORKDIR /app
+  COPY pom.xml .
+  COPY src ./src
+  RUN mvn clean package
+  
+  # Final stage
+  FROM openjdk:17-jre-slim
+  WORKDIR /app
+  COPY --from=build /app/target/*.jar app.jar
+  ENTRYPOINT ["java", "-jar", "app.jar"]
+  
+16. What is the purpose of a multi-stage Docker build?
+  **Answer:** The purpose of a multi-stage Docker build is to optimize the size and security of Docker images by separating the build environment from the runtime environment. In a multi-stage build, you can use one stage to compile and package your application with all necessary build tools, and then copy only the essential artifacts (like compiled binaries or JAR files) into a smaller, final image that runs in production. This reduces the attack surface and ensures that unnecessary dependencies are not included in the final image.
+
+17. How have you integrated Prometheus with Grafana?
+  **Answer:** I have integrated Prometheus with Grafana by first setting up Prometheus to scrape metrics from various endpoints, such as application services and Kubernetes nodes. Once Prometheus is collecting the metrics, I configured Grafana to connect to the Prometheus data source. In Grafana, I created dashboards to visualize key metrics like CPU usage, memory consumption, request latency, and error rates. I also set up alerts in Grafana based on specific thresholds for these metrics, which notify the team via email or Slack when certain conditions are met. This integration allows us to monitor the health and performance of our applications in real-time and respond quickly to any issues.
+18. How do you configure alerts in Prometheus and Grafana?
+  **Answer:** To configure alerts in Prometheus, I define alerting rules in the Prometheus configuration file (prometheus.yml) under the `rule_files` section. These rules specify the conditions under which an alert should be triggered, such as CPU usage exceeding a certain threshold or a service being down. Once the rules are defined, Prometheus evaluates them at regular intervals and sends alerts to an Alertmanager instance. In Grafana, I configure alerting by creating alert rules within the dashboards. I specify the conditions for the alerts, such as thresholds for specific metrics, and set up notification channels like email, Slack, or PagerDuty. This allows the team to receive timely notifications about potential issues and take corrective actions
+
+19. Have you worked with GitHub or GitLab?
+  **Answer:** Yes, I have worked with both GitHub and GitLab for version control and continuous integration/continuous deployment (CI/CD) purposes. In GitHub, I have used it to host repositories, manage branches, and collaborate with team members through pull requests and code reviews. I have also integrated GitHub Actions for automating workflows, such as running tests and deploying applications. In GitLab, I have utilized its built-in CI/CD capabilities to create pipelines that automate the build, test, and deployment processes. I have experience configuring GitLab runners, writing `.gitlab-ci.yml` files, and managing access controls for repositories. Both platforms have their strengths, and I choose the one that best fits the project's requirements and team preferences. For example, GitHub is widely used for open-source projects and has a large community, while GitLab offers a more integrated CI/CD experience with features like issue tracking and project management built-in. Overall, my experience with both platforms has allowed me to effectively manage source code, collaborate with team members, and streamline the development and deployment processes.
+
+20. How would you undo a bad Git commit that has already been pushed to the main branch?
+  **Answer:** To undo a bad Git commit that has already been pushed to the main branch, I would use the `git revert` command. This command creates a new commit that undoes the changes introduced by the bad commit without altering the commit history. For example, if the bad commit hash is `abc123`, I would run `git revert abc123`. This approach is safe for shared branches because it preserves the history and avoids conflicts with other team members' work. After reverting, I would push the changes to the remote repository using `git push origin main`. It's important to communicate with the team about the revert to ensure everyone is aware of the change.

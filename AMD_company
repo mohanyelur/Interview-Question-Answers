@@ -1,0 +1,161 @@
+🔹 **1. Linux + Shell Scripting**
+
+• **1. How do you debug a compute node that keeps dropping from the cluster?**
+   To debug a compute node that keeps dropping from the cluster, follow these steps:
+   1. Check the node's system logs using `journalctl -xe` or `dmesg` to identify any hardware or software errors.
+   2. Verify network connectivity using `ping` and `traceroute` to ensure the node can communicate with the cluster.
+   3. Monitor resource usage with `top`, `htop`, or `vmstat` to identify if high CPU, memory, or disk usage is causing instability.
+   4. Check for any recent changes in configuration or updates that may have affected the node's stability.
+   5. Review cluster management logs (e.g., Kubernetes, Slurm) to see if there are any specific error messages related to the node dropping.
+   6. If the node is part of a Kubernetes cluster, use `kubectl describe node <node-name>` to check for taints, conditions, and events that may indicate why the node is being marked as NotReady. 
+
+• 2. Write a Bash script to report top memory and CPU consumers.
+   ```bash
+   #!/bin/bash
+
+   echo "Top 5 CPU Consumers:"
+   ps aux | sort -k3 -r | head -5
+
+   echo "Top 5 Memory Consumers:"
+   ps aux | sort -k4 -r | head -5
+   ```
+
+🔹 2. Docker + Containers
+
+• 3. How do you keep images small and reproducible?
+   To keep Docker images small and reproducible, follow these best practices:
+   1. Use minimal base images like `alpine` or `scratch` to reduce image size.
+   2. Combine commands in a single `RUN` statement to minimize the number of layers.
+   3. Remove unnecessary files and dependencies after installation using `rm` commands.
+   4. Use multi-stage builds to separate build-time dependencies from runtime dependencies.
+   5. Pin versions of dependencies to ensure reproducibility across builds.
+   6. Avoid installing packages that are not needed for the application to run.
+• 4. How do you troubleshoot CrashLoopBackOff?
+   To troubleshoot a CrashLoopBackOff in Kubernetes:
+   1. Check the pod status using `kubectl get pods` to confirm the CrashLoopBackOff state.
+   2. Use `kubectl describe pod <pod-name>` to view events and error messages related to the pod.
+   3. Inspect the pod logs with `kubectl logs <pod-name>` to identify any application errors or stack traces.
+   4. Verify resource limits and requests in the pod specification to ensure they are appropriate for the workload.
+   5. Check for configuration issues, such as incorrect environment variables or missing secrets.
+   6. If the application requires external services, ensure they are accessible and functioning correctly.
+
+🔹 3. Kubernetes
+
+• 5. How do you schedule compute-heavy jobs efficiently?
+   To schedule compute-heavy jobs efficiently in Kubernetes:
+   1. Use resource requests and limits to ensure that pods are allocated the necessary CPU and memory resources.
+   2. Implement node affinity or taints and tolerations to schedule jobs on nodes with sufficient resources.
+   3. Consider using a job queue system like Kubernetes Jobs or CronJobs for batch processing.
+   4. Monitor cluster resource usage with tools like Prometheus and Grafana to identify underutilized nodes.
+   5. Use horizontal pod autoscaling to dynamically adjust the number of pods based on CPU or memory usage.
+   6. For very large workloads, consider using a dedicated node pool for compute-heavy jobs to isolate them from other workloads.
+
+• 6. How do you enforce pod security and resource limits?
+   To enforce pod security and resource limits in Kubernetes:
+   1. Use Pod Security Policies (PSPs) or the newer Pod Security Admission (PSA) to define security standards for pods, such as restricting privileged containers or enforcing read-only file systems.
+   2. Set resource requests and limits in the pod specification to control CPU and memory usage, preventing any single pod from consuming excessive resources.
+   3. Implement Role-Based Access Control (RBAC) to restrict who can create or modify pods and their configurations.
+   4. Use Network Policies to control traffic flow between pods, enhancing security by limiting communication to only necessary services.
+   5. Regularly audit and review security policies and resource configurations to ensure compliance with organizational standards.
+
+🔹 4. CI/CD
+• 7. How do you design a pipeline for large build workloads?
+   To design a pipeline for large build workloads:
+   1. Break down the build process into smaller, manageable stages (e.g., compile, test, package, deploy).
+   2. Use parallel execution for independent stages to speed up the build process.
+   3. Implement caching mechanisms for dependencies and build artifacts to reduce redundant work.
+   4. Use containerization (e.g., Docker) to ensure consistent build environments across different stages.
+   5. Integrate automated testing at various stages to catch issues early in the pipeline.
+   6. Monitor pipeline performance and resource usage to identify bottlenecks and optimize accordingly.
+
+• 8. How do you promote builds safely across environments?
+   To promote builds safely across environments:
+   1. Implement a versioning strategy for builds to track changes and ensure traceability.
+   2. Use automated testing and validation in lower environments (e.g., development, staging) before promoting to production.
+   3. Employ feature flags or canary deployments to gradually roll out new features and monitor their impact.
+   4. Maintain separate configuration files for each environment to avoid accidental misconfigurations.
+   5. Use approval gates or manual checks in the CI/CD pipeline to ensure that only validated builds are promoted.
+   6. Monitor application performance and logs after promotion to quickly identify and address any issues.
+
+🔹 5. Cloud + Infrastructure
+
+• 9. How do you design HA for a build-and-test platform?
+   To design high availability (HA) for a build-and-test platform:
+   1. Deploy the platform across multiple availability zones or regions to ensure redundancy.
+   2. Use load balancers to distribute traffic evenly across multiple instances of the build and test services.
+   3. Implement database replication and clustering to ensure data availability and consistency.
+   4. Use automated failover mechanisms to quickly switch to backup instances in case of failures.
+   5. Regularly back up critical data and configurations to prevent data loss.
+   6. Monitor system health and performance metrics to proactively address potential issues before they lead to downtime.
+
+• 10. Explain least-privilege IAM with a real example.
+   Least-privilege IAM (Identity and Access Management) is a security principle that restricts users and services to only the permissions necessary to perform their tasks. This minimizes the risk of accidental or malicious actions that could compromise the system.
+
+   For example, consider a cloud environment where you have a development team working on an application. Instead of granting the developers full administrative access to the cloud resources, you would create specific IAM roles with limited permissions. 
+
+   - A developer role might have permissions to read and write to specific S3 buckets and deploy applications to certain EC2 instances but would not have access to delete resources or modify IAM policies.
+   - An operations role might have permissions to monitor logs and metrics but would not be able to deploy new applications.
+
+   By enforcing least-privilege access, you reduce the attack surface and ensure that users can only perform actions relevant to their responsibilities.
+
+🔹 6. Terraform + IaC
+
+• 11. How do you manage state and drift?
+   To manage state and drift in Terraform:
+   1. Use a remote backend (e.g., AWS S3, Terraform Cloud) to store the Terraform state file securely and enable collaboration among team members.
+   2. Regularly run `terraform plan` to compare the current infrastructure state with the desired configuration defined in your Terraform files. This helps identify any drift.
+   3. Use `terraform apply` to reconcile any differences between the actual infrastructure and the desired state, ensuring that changes are applied consistently.
+   4. Implement version control for your Terraform configuration files to track changes and facilitate rollbacks if necessary.
+   5. Consider using `terraform import` to bring existing resources under Terraform management, allowing you to manage their state effectively.
+   6. Set up automated monitoring and alerts for infrastructure changes to detect unauthorized modifications that may lead to drift.
+• 12. How do you enforce guardrails with policy as code?
+   To enforce guardrails with policy as code:
+   1. Use tools like Open Policy Agent (OPA) or HashiCorp Sentinel to define policies that govern your infrastructure and application deployments.
+   2. Write policies in a declarative language that specifies the rules and constraints for resource creation, modification, and deletion.
+   3. Integrate policy checks into your CI/CD pipeline to automatically validate configurations before they are applied.
+   4. Use version control to manage policy definitions, allowing for collaboration and change tracking.
+   5. Regularly review and update policies to adapt to evolving security requirements and best practices.
+   6. Provide clear documentation and training for team members on how to comply with the defined policies.
+
+🔹 7. Monitoring + Observability
+
+• 13. How do you monitor a large compute fleet?
+   To monitor a large compute fleet effectively:
+   1. Implement centralized logging using tools like ELK Stack (Elasticsearch, Logstash, Kibana) or Fluentd to aggregate logs from all nodes.
+   2. Use metrics collection tools like Prometheus to gather performance data (CPU, memory, disk usage) from each node.
+   3. Set up alerting systems (e.g., Alertmanager) to notify you of any anomalies or threshold breaches in real-time.
+   4. Visualize metrics and logs using dashboards in Grafana to gain insights into the health and performance of the fleet.
+   5. Regularly review historical data to identify trends and potential issues before they escalate.
+   6. Implement automated health checks and self-healing mechanisms to address common failures without manual intervention.
+
+• 14. How do you investigate with logs, metrics and traces?
+   To investigate issues using logs, metrics, and traces:
+   1. Start by examining logs to identify error messages or unusual patterns. Use tools like `grep`, `awk`, or centralized logging platforms to filter relevant information.
+   2. Analyze metrics to understand resource usage trends and identify any spikes or anomalies that correlate with the issue. Tools like Prometheus can help visualize these metrics.
+   3. Use distributed tracing tools (e.g., Jaeger, Zipkin) to trace requests across services and pinpoint where delays or failures occur in the system.
+   4. Correlate findings from logs, metrics, and traces to build a comprehensive understanding of the issue's root cause.
+   5. Document your findings and implement fixes or optimizations based on the insights gained from the investigation.
+
+🔹 8. Scenario
+
+• 15. Build queues back up across the fleet. Walk me through triage.
+   To triage build queues backing up across the fleet:
+   1. Identify the affected nodes and check their resource usage (CPU, memory, disk) using monitoring tools.
+   2. Review the build queue logs to determine if there are any specific errors or bottlenecks causing delays.
+   3. Check for any recent changes in the build configuration or dependencies that may have introduced issues.
+   4. Evaluate the current load on the build system and consider scaling up resources or redistributing workloads to alleviate pressure.
+   5. If applicable, prioritize critical builds and temporarily pause less urgent tasks to free up resources.
+   6. Communicate with the team about the issue and provide updates on the status of the triage process.
+
+• 16. Write a script to health-check a service and restart on failure.
+```bash
+#!/bin/bash
+SERVICE_NAME="your_service_name"
+
+while true; do
+    if ! systemctl is-active --quiet $SERVICE_NAME; then
+        echo "Service $SERVICE_NAME is not running. Restarting..."
+        systemctl restart $SERVICE_NAME
+    fi
+    sleep 60
+done

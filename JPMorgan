@@ -1,0 +1,119 @@
+🔹 1. Linux + Shell Scripting
+• 1. How do you investigate a slow transaction-processing host?
+To investigate a slow transaction-processing host, start by checking system resource usage. Use commands like `top`, `htop`, or `vmstat` to monitor CPU, memory, and I/O utilization. Look for processes consuming excessive resources. Check disk I/O with `iostat` or `iotop` to identify bottlenecks.
+Next, review application logs for errors or warnings that may indicate performance issues. Use `strace` to trace system calls of the application and identify delays. Network performance can also impact transaction processing, so use `netstat` or `ss` to check for network congestion or dropped packets.
+If the host is part of a cluster, ensure that it is properly configured and that there are no issues with load balancing or resource allocation. Finally, consider running performance profiling tools specific to the application to pinpoint inefficiencies in code execution.
+
+• 2. Write a Bash script to alert when a mount crosses 85 percent.
+
+Here is a simple Bash script that checks the disk usage of mounted filesystems and sends an alert if any mount point exceeds 85% usage:
+```bash
+#!/bin/bash
+THRESHOLD=85
+
+for mount in $(df -h | awk 'NR>1 {print $6}'); do
+  usage=$(df -h "$mount" | awk 'NR>1 {print $5}' | sed 's/%//')
+  if [ "$usage" -gt "$THRESHOLD" ]; then
+    echo "Alert: Mount point $mount is at ${usage}% usage"
+  fi
+done
+
+🔹 2. Docker + Containers
+• 3. How do you build secure, minimal images?
+To build secure, minimal Docker images, follow these best practices:
+1. Start with a minimal base image, such as `alpine` or `scratch`, which reduces the attack surface.
+2. Remove unnecessary packages and dependencies to keep the image lightweight.
+3. Use multi-stage builds to compile applications in one stage and copy only the necessary artifacts to the final image.
+4. Regularly update the base image and dependencies to patch known vulnerabilities.
+5. Avoid running containers as the root user; create a non-root user for application execution.
+
+• 4. How do you troubleshoot CrashLoopBackOff?
+To troubleshoot a CrashLoopBackOff in Kubernetes, follow these steps:
+1. Check the pod status using `kubectl get pods` to identify the pod in CrashLoopBackOff state.
+2. Describe the pod with `kubectl describe pod <pod-name>` to view events and error messages.
+3. Inspect the pod logs using `kubectl logs <pod-name>` to identify the cause of the crash.
+4. Verify the container image and ensure it is built correctly and compatible with the environment.
+5. Check resource limits and requests to ensure the pod has sufficient CPU and memory.
+6. Review any configuration files or environment variables that may be causing the application to fail.
+
+🔹 3. Kubernetes
+• 5. How do you run stateful workloads reliably?
+
+   To run stateful workloads reliably in Kubernetes, use StatefulSets, which manage the deployment and scaling of stateful applications. StatefulSets provide stable network identities and persistent storage for each pod. Use PersistentVolumeClaims (PVCs) to ensure data persistence across pod restarts. Implement proper backup and restore strategies for critical data. Monitor the health of the pods and set up readiness and liveness probes to ensure that the application is functioning correctly. Additionally, consider using anti-affinity rules to distribute pods across nodes for high availability.
+
+• 6. How do you enforce pod security and resource limits?
+To enforce pod security and resource limits in Kubernetes, follow these practices:
+1. Use Pod Security Policies (PSPs) or the newer Pod Security Admission (PSA) to define security contexts, restricting capabilities, and enforcing non-root execution.
+2. Set resource requests and limits in the pod specification to control CPU and memory usage. For example:
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+  - name: my-container
+    image: my-image
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "250m"
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+```
+• 9. How do you design DR with clear RTO and RPO?
+To design disaster recovery (DR) with clear Recovery Time Objective (RTO) and Recovery Point Objective (RPO), follow these steps:
+1. Define RTO and RPO based on business requirements. RTO is the maximum acceptable downtime, while RPO is the maximum acceptable data loss.
+2. Implement data replication strategies, such as synchronous or asynchronous replication, to meet RPO requirements.
+3. Use automated failover mechanisms to minimize downtime and meet RTO requirements.
+
+• 10. Explain least-privilege IAM with a real example.
+Least-privilege IAM (Identity and Access Management) is a security principle that grants users and services only the permissions necessary to perform their tasks, reducing the risk of unauthorized access. For example, in AWS, instead of giving an EC2 instance full administrative access, you can create an IAM role with specific permissions to access only the required S3 buckets or DynamoDB tables. This way, if the instance is compromised, the attacker cannot access other resources beyond what is necessary for the instance's function.
+
+🔹 6. Terraform + IaC
+• 11. How do you manage state for many environments?
+To manage state for many environments in Terraform, use separate state files for each environment (e.g., development, staging, production). This can be achieved by using workspaces or by organizing your Terraform configuration into different directories for each environment. Additionally, use remote backends like AWS S3, Azure Blob Storage, or HashiCorp Consul to store state files securely and enable collaboration. Implement state locking to prevent concurrent modifications and ensure consistency. Use versioning for state files to track changes and facilitate rollbacks if necessary.
+
+• 12. How do you enforce guardrails with policy as code?
+To enforce guardrails with policy as code, use tools like Open Policy Agent (OPA) or HashiCorp Sentinel. Define policies that specify the rules and constraints for your infrastructure, such as restricting certain resource types, enforcing naming conventions, or requiring specific tags. Integrate these policies into your CI/CD pipeline to automatically validate Terraform plans or Kubernetes manifests before deployment. For example, you can create a policy that denies the creation of public S3 buckets or restricts the use of certain instance types. This ensures compliance with organizational standards and reduces the risk of misconfigurations.
+
+🔹 7. Monitoring + Observability
+• 13. How do you design alerting that teams trust?
+To design alerting that teams trust, follow these best practices:
+1. Define clear alerting criteria based on meaningful metrics and thresholds that indicate real issues.
+2. Avoid alert fatigue by setting up alerts only for critical incidents and using aggregation to reduce noise.
+3. Implement a tiered alerting system, where critical alerts are sent immediately, while less
+   urgent alerts can be batched or sent to a dashboard for review.
+4. Use descriptive alert messages that provide context and actionable steps for resolution.
+5. Regularly review and refine alerting rules based on feedback from the team and incident post-mortems to ensure they remain relevant and effective.
+
+• 14. How do you investigate with logs, metrics and traces?
+To investigate issues using logs, metrics, and traces, follow these steps:
+1. Start with metrics to identify anomalies or performance degradation. Use monitoring tools like Prometheus or Grafana to visualize trends and pinpoint affected services.
+2. Use logs to gain detailed insights into the events leading up to the issue. Centralize logs using tools like ELK Stack (Elasticsearch, Logstash, Kibana) or Splunk to search and analyze log data efficiently.
+3. Utilize distributed tracing tools like Jaeger or Zipkin to trace requests across services and identify bottlenecks or failures in the request flow. This helps in understanding how different services interact and where delays occur.
+
+🔹 8. Scenario
+• 15. A cross-region failover is slow. How do you make it reliable?
+To make cross-region failover reliable, follow these steps:
+1. Implement a robust DNS failover strategy using services like AWS Route 53 or Cloudflare to automatically redirect traffic to the healthy region during an outage.
+2. Use active-active or active-passive replication for your databases to ensure data consistency across regions. For example, use Amazon RDS with cross-region read replicas or set up multi-region clusters for databases like MongoDB or Cassandra.
+3. Regularly test failover procedures to ensure they work as expected and that the RTO and RPO objectives are met. Conduct simulated failover drills to identify potential issues and improve the process.
+
+• 16. Write a script to health-check a service and restart on failure.
+Here is a simple Bash script that checks the health of a service and restarts it if it is not running:
+```bash
+#!/bin/bash
+SERVICE_NAME="my-service"
+if ! systemctl is-active --quiet $SERVICE_NAME; then
+  echo "Service $SERVICE_NAME is not running. Restarting..."
+  systemctl restart $SERVICE_NAME
+  if systemctl is-active --quiet $SERVICE_NAME; then
+    echo "Service $SERVICE_NAME restarted successfully."
+  else
+    echo "Failed to restart service $SERVICE_NAME."
+  fi
+else
+  echo "Service $SERVICE_NAME is running normally."
+fi
